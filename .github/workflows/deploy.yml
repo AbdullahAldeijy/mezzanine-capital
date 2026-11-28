@@ -1,0 +1,82 @@
+# Deploy mezzanine.sa: sync the site to its OSS bucket, then refresh the CDN (test/production).
+# Infrastructure: AbdullahAldeijy/mezzanine-infra (envs/capital).
+#
+# Repository variables: ALIBABA_REGION (me-central-1), OSS_BUCKET (terraform output site_bucket),
+#   CDN_ENABLED ("true" on test/production; lean serves the bucket through Caddy, no CDN),
+#   ALIBABA_ROLE_ARN + ALIBABA_OIDC_PROVIDER_ARN only with OIDC.
+# Repository secrets: ALIBABA_ACCESS_KEY_ID / ALIBABA_ACCESS_KEY_SECRET (RAM user mezzanine-gha-capital).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-capital
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  REGION: ${{ vars.ALIBABA_REGION || 'me-central-1' }}
+  BUCKET: ${{ vars.OSS_BUCKET }}
+  DOMAIN: mezzanine.sa
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Alibaba Cloud credentials (OIDC)
+        if: vars.ALIBABA_ROLE_ARN != ''
+        uses: aliyun/configure-aliyun-credentials-action@v1
+        with:
+          role-to-assume: ${{ vars.ALIBABA_ROLE_ARN }}
+          oidc-provider-arn: ${{ vars.ALIBABA_OIDC_PROVIDER_ARN }}
+          role-session-name: gha-capital-${{ github.run_id }}
+
+      - name: Alibaba Cloud credentials (AccessKey)
+        if: vars.ALIBABA_ROLE_ARN == ''
+        env:
+          AK: ${{ secrets.ALIBABA_ACCESS_KEY_ID }}
+          SK: ${{ secrets.ALIBABA_ACCESS_KEY_SECRET }}
+        run: |
+          if [ -z "$AK" ]; then echo "::error::Set ALIBABA_ACCESS_KEY_ID/SECRET secrets or ALIBABA_ROLE_ARN"; exit 1; fi
+          {
+            echo "ALIBABA_CLOUD_ACCESS_KEY_ID=$AK"
+            echo "ALIBABA_CLOUD_ACCESS_KEY_SECRET=$SK"
+          } >> "$GITHUB_ENV"
+
+      # OSS speaks the S3 API (virtual-hosted style); the runner's AWS CLI uploads with the
+      # Alibaba credentials above. Nothing here talks to AWS.
+      - name: Sync the site to OSS
+        run: |
+          if [ -z "$BUCKET" ]; then echo "::error::Set the OSS_BUCKET variable"; exit 1; fi
+          export AWS_ACCESS_KEY_ID="$ALIBABA_CLOUD_ACCESS_KEY_ID"
+          export AWS_SECRET_ACCESS_KEY="$ALIBABA_CLOUD_ACCESS_KEY_SECRET"
+          if [ -n "${ALIBABA_CLOUD_SECURITY_TOKEN:-}" ]; then export AWS_SESSION_TOKEN="$ALIBABA_CLOUD_SECURITY_TOKEN"; fi
+          export AWS_DEFAULT_REGION="$REGION"
+          aws configure set default.s3.addressing_style virtual
+          aws s3 sync . "s3://$BUCKET/" --delete \
+            --endpoint-url "https://oss-$REGION.aliyuncs.com" \
+            --exclude ".git/*" --exclude ".github/*" --exclude "README*" \
+            --cache-control "public, max-age=300"
+
+      - name: Install the aliyun CLI
+        if: vars.CDN_ENABLED == 'true'
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://aliyuncli.alicdn.com/aliyun-cli-linux-latest-amd64.tgz | tar xz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Refresh the CDN
+        if: vars.CDN_ENABLED == 'true'
+        run: |
+          aliyun cdn RefreshObjectCaches --ObjectType Directory \
+            --ObjectPath "https://$DOMAIN/
+          https://www.$DOMAIN/"
