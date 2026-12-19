@@ -29,9 +29,12 @@ const setBarH = () => root.style.setProperty('--cta-h', bar && bar.classList.con
 if (bar && 'ResizeObserver' in window) new ResizeObserver(setBarH).observe(bar);
 if (toTop) toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
+// the bar waits until the page's top section (hero / page head) is mostly scrolled away, so it never covers its buttons
+const head = $('main > section:first-of-type, main > header:first-of-type');
+const barAt = () => (head ? Math.max(80, head.offsetTop + head.offsetHeight * 0.6) : 80);
 function onScroll() {
   const y = scrollY;
-  if (bar && !bar.classList.contains('is-in') && (y > 80 || reduce)) { bar.classList.add('is-in'); setBarH(); }
+  if (bar && !bar.classList.contains('is-in') && (y > barAt() || (reduce && !head))) { bar.classList.add('is-in'); setBarH(); }
   if (toTop) toTop.classList.toggle('is-visible', y > 700);
 }
 

@@ -11,7 +11,6 @@ export const whatsappUrl = (lang) => `https://wa.me/${WHATSAPP.number}?text=${en
 
 export const pageUrl = (lang, slug) => `/${lang === 'ar' ? 'ar/' : ''}${slug ? slug + '/' : ''}`;
 
-const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060E1A'/%3E%3Cpath d='M16 7l9 18H7z' fill='none' stroke='%23E8FBFF' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M12.5 21.5h7L16 14.5z' fill='%2312E0CF'/%3E%3C/svg%3E";
 
 // `opts`: { assets (fonts/styles/preloads), theme (theme-color), headJs (inline boot script) } from src/layout.mjs
 export function head(t, { lang, rtl, esc, page, path }, opts) {
@@ -60,7 +59,10 @@ export function head(t, { lang, rtl, esc, page, path }, opts) {
   <meta name="theme-color" content="${opts.theme}">
   ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
   <link rel="canonical" href="${canonical}">${social}
-  <link rel="icon" href="${FAVICON}">
+  <link rel="icon" href="/brand/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   ${opts.assets}
   ${GA4_ID ? `<meta name="mz-ga4" content="${esc(GA4_ID)}">` : ''}
   <script>${opts.headJs}${redirect}</script>

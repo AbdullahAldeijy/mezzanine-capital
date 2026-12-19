@@ -1,0 +1,12 @@
+{
+  "name": "Mezzanine / ميزانين",
+  "short_name": "Mezzanine",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#060E1A",
+  "theme_color": "#060E1A",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

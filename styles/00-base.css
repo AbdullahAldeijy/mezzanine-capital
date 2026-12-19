@@ -18,7 +18,11 @@
   --ease: cubic-bezier(.22, .9, .24, 1);
   --gutter: clamp(20px, 5vw, 72px);
   --nav-h: 76px; --cta-h: 0px;
+  --k: 1;   /* size scale: authored sizes x --k (applied by scripts/build.mjs) */
 }
+@media (min-width: 768px) { :root { --k: .9; } }
+@media (min-width: 1024px) { :root { --k: .8; } }
+html { font-size: calc(100% * var(--k)); }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); background: var(--night); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

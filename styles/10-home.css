@@ -11,7 +11,7 @@ html:not(.motion) .hero-city::before, .hero-city.is-static::before { background-
 .hero-city.is-live canvas { opacity: 1; }
 /* dark gradient behind the copy keeps the headline readable over the city */
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(64% 40% at 50% 30%, rgba(6, 14, 26, .86), rgba(6, 14, 26, .5) 55%, transparent 80%), linear-gradient(to bottom, rgba(6, 14, 26, .8), transparent 30%), linear-gradient(to top, var(--night) 1%, transparent 14%); }
+  background: radial-gradient(72% 56% at 50% 42%, rgba(6, 14, 26, .9), rgba(6, 14, 26, .66) 58%, transparent 84%), linear-gradient(to bottom, rgba(6, 14, 26, .8), transparent 30%), linear-gradient(to top, var(--night) 1%, transparent 14%); }
 .hero-inner { width: 100%; max-width: 1040px; padding: clamp(128px, 17vh, 190px) var(--gutter) 0; display: grid; justify-items: center; align-content: start; }
 .hero-title { font-family: var(--display); font-weight: 800; font-size: clamp(3.3rem, 10.8vw, 10.6rem); line-height: .9; letter-spacing: -.045em; color: var(--ice); max-width: 7.4em; text-wrap: balance; }   /* no glow blur over the live canvas */
 html[dir="rtl"] .hero-title { letter-spacing: 0; line-height: 1.18; font-size: clamp(3.2rem, 10.2vw, 10rem); }

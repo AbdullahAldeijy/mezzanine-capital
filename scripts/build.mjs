@@ -49,7 +49,15 @@ for (const page of PAGES) {
 }
 
 // Concatenate CSS (single request)
-write('styles.css', list('styles', '.css').map((f) => readFileSync(join(root, 'styles', f), 'utf8')).join('\n'));
+// Desktop size scale: sizes are authored at "100%" and multiplied by --k (set in styles/00-base.css:
+// 1 on phones, .9 on tablets, .8 on desktop). rem follows the root font-size; vw and px lengths in
+// layout/type properties are wrapped here, so new CSS scales without extra work.
+const SCALED = /^(padding|margin|gap|row-gap|column-gap|width|min-width|max-width|height|min-height|max-height|top|right|bottom|left|inset|font-size|border-radius|flex-basis|grid-template-columns|grid-template-rows|scroll-padding-top|--gutter|--nav-h)(-[a-z-]+)?$/;
+const scaleValue = (v) => v.replace(/(^|[^\w.#-])(\d*\.?\d+)(vw|px)\b/g, (m, pre, n, u) =>
+  (u === 'px' && Number(n) < 4) ? m : `${pre}calc(${n}${u} * var(--k))`);
+const scaleCss = (css) => css.replace(/([\w-]+)(\s*:\s*)([^;{}]+)(?=[;}])/g, (m, prop, sep, val) =>
+  (SCALED.test(prop) && !/url\(/.test(val)) ? prop + sep + scaleValue(val) : m);
+write('styles.css', scaleCss(list('styles', '.css').map((f) => readFileSync(join(root, 'styles', f), 'utf8')).join('\n')));
 
 // sitemap (pages flagged noindex are excluded)
 const today = new Date().toISOString().slice(0, 10);
