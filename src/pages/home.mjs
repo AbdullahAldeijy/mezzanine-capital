@@ -13,7 +13,6 @@ export default function home(t, ctx) {
   <div class="hero-city" id="city" data-city aria-hidden="true"
        style="--poster-wide:url('/images/city-poster-wide-${dir}.webp');--poster-tall:url('/images/city-poster-tall-${dir}.webp')"></div>
   <div class="hero-inner">
-    <p class="chip chip-development hero-status">${esc(t.site.notice.short)}</p>
     <h1 id="hero-title" class="hero-title">${words(esc, h.title)}</h1>
     <p class="hero-lede">${esc(h.message)}</p>
     <div class="hero-cta">

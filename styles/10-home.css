@@ -102,5 +102,5 @@ html[dir="rtl"] .aud-name { line-height: 1.45; letter-spacing: 0; }
 
 
 
-/* "under development" status above the headline (legal notice; full text in the footer) */
-.hero-status { margin: 0 auto 22px; }
+/* Finance / Investment: "in establishment and development" status next to the activity name */
+.net-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }

@@ -44,10 +44,7 @@ export default {
     whatsapp: 'WhatsApp',
     rights: '© 2026 Mezzanine / ميزانين. All rights reserved.',
   },
-  notice: {
-    short: 'Our platforms are under development',
-    full: 'Notice: Mezzanine is in its establishment and development stage, and the systems and solutions shown on this site are under development. We do not currently offer any financing, credit or investment products, and nothing on this site is an offer or invitation to finance or invest.',
-  },
+  notice: { full: 'Notice: Mezzanine is in its establishment and development stage, and the systems and solutions shown on this site are under development.' },
   social: { linkedin: 'LinkedIn', x: 'X', instagram: 'Instagram', youtube: 'YouTube' },
   contactInfo: {
     email: 'info@mezzanine.sa',
