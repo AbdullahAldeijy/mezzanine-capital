@@ -76,7 +76,7 @@ export function network(t, { esc, lang, rtl }, { page = false, headingLevel = 'h
     <div class="net-detail" id="net-detail" aria-live="polite">
       ${e.items.map((it, i) => `<article class="panel glass net-item${i === 0 ? ' is-on' : ''}" data-i="${i}"${page ? ` id="${it.id}"` : ''}>
         ${page ? motif(it.id, rtl) : ''}
-        <${H} class="h3">${esc(it.name)}</${H}>
+        <div class="net-head"><${H} class="h3">${esc(it.name)}</${H}>${it.stage ? `<span class="chip chip-development">${esc(it.stage)}</span>` : ''}</div>
         <p class="tag net-tag">${esc(it.tagline)}</p>
         <p>${esc(it.text)}</p>
         ${page ? '' : `<a class="text-link" href="${pageUrl(lang, 'ecosystem')}#${it.id}" data-cta="card">${esc(t.site.nav.ecosystem)}</a>`}

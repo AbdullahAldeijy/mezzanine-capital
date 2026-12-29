@@ -81,6 +81,7 @@ function footer(t, { lang, esc, rtl }) {
       </ul>
     </div>
   </div>
+  <p class="wrap footer-notice">${esc(t.site.notice.full)}</p>
   <p class="wrap footer-rights">${esc(f.rights)}</p>
 </footer>`;
 }

@@ -44,6 +44,7 @@ export default {
     whatsapp: 'واتساب',
     rights: '© 2026 Mezzanine / ميزانين. جميع الحقوق محفوظة.',
   },
+  notice: { full: 'تنبيه: ميزانين في مرحلة التأسيس والتطوير، والأنظمة والحلول المعروضة في هذا الموقع قيد التطوير، ولا نقدّم حالياً أي منتجات تمويلية أو استثمارية.' },
   social: { linkedin: 'لينكد إن', x: 'إكس (X)', instagram: 'إنستغرام', youtube: 'يوتيوب' },
   contactInfo: {
     email: 'info@mezzanine.sa',

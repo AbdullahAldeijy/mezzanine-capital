@@ -101,3 +101,6 @@ html[dir="rtl"] .aud-name { line-height: 1.45; letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) { .aud-row, .aud-row::after, .net-dot { transition: none; } }
 
 
+
+/* Finance / Investment: "in establishment and development" status next to the activity name */
+.net-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
