@@ -162,6 +162,7 @@ body:has(.band) .footer { padding-top: clamp(calc(56px * var(--k)), calc(7vw * v
 .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 2px calc(18px * var(--k)); }
 .footer-links a, .footer-contact a { display: inline-block; padding-block: calc(5px * var(--k)); color: var(--soft); transition: color .25s; overflow-wrap: anywhere; }
 .footer-links a:hover, .footer-contact a:hover { color: var(--cyan); }
+.footer-notice { margin-top: calc(40px * var(--k)); max-width: calc(880px * var(--k)); font-size: .82rem; line-height: 1.7; color: var(--fog); text-align: center; }
 .footer-rights { margin-top: calc(48px * var(--k)); padding-top: calc(22px * var(--k)); border-top: 1px solid var(--hair); font-size: .85rem; color: var(--fog); text-align: center; }
 
 /* --- Page transitions (View Transitions API; other browsers navigate normally) ---- */
@@ -290,6 +291,9 @@ html[dir="rtl"] .aud-name { line-height: 1.45; letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) { .aud-row, .aud-row::after, .net-dot { transition: none; } }
 
 
+
+/* "under development" status above the headline (legal notice; full text in the footer) */
+.hero-status { margin: 0 auto calc(22px * var(--k)); }
 
 /* --- Inner page header ------------------------------------------------------------ */
 .phead { position: relative; overflow: hidden; isolation: isolate; padding: clamp(calc(150px * var(--k)), 20vh, calc(220px * var(--k))) 0 clamp(calc(56px * var(--k)), calc(7vw * var(--k)), calc(96px * var(--k)));

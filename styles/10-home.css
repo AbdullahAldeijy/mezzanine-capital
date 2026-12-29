@@ -101,3 +101,6 @@ html[dir="rtl"] .aud-name { line-height: 1.45; letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) { .aud-row, .aud-row::after, .net-dot { transition: none; } }
 
 
+
+/* "under development" status above the headline (legal notice; full text in the footer) */
+.hero-status { margin: 0 auto 22px; }
