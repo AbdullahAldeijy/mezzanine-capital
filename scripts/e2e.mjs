@@ -48,7 +48,7 @@ for (const lang of ['en', 'ar']) {
       check(`${tag} one h1`, s.h1 === 1, String(s.h1));
       check(`${tag} no horizontal overflow`, s.overflow <= 0, `${s.overflow}px`);
       check(`${tag} holding favicon`, s.icon === '/brand/favicon.svg');
-      check(`${tag} footer notice`, lang === 'ar' ? s.notice === 'تنبيه: ميزانين في مرحلة التأسيس والتطوير، والأنظمة والحلول المعروضة في هذا الموقع قيد التطوير.' : s.notice === 'Notice: Mezzanine is in its establishment and development stage, and the systems and solutions shown on this site are under development.', s.notice);
+      check(`${tag} footer notice`, lang === 'ar' ? s.notice === 'تنبيه: ميزانين في مرحلة التأسيس والتطوير، والأنظمة والحلول المعروضة في هذا الموقع قيد التطوير، ولا نقدّم حالياً أي منتجات تمويلية أو استثمارية.' : s.notice === 'Notice: Mezzanine is in its establishment and development stage, and the systems and solutions shown on this site are under development. We do not currently offer any financing or investment products.', s.notice);
       check(`${tag} WhatsApp links`, s.wa.length >= 1 && s.wa.every((h) => h.startsWith('https://wa.me/966544043103?text=')));
       check(`${tag} no hero chip`, !s.heroChip);
       if (s.bar !== null) check(`${tag} sticky bar hidden at top`, s.bar === false);
